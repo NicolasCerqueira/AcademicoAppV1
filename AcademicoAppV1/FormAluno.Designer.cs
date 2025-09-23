@@ -35,19 +35,19 @@
             btnSalvar = new ReaLTaiizor.Controls.MaterialButton();
             btnCancelar = new ReaLTaiizor.Controls.MaterialButton();
             cboEstado = new ReaLTaiizor.Controls.MaterialComboBox();
-            txtData = new ReaLTaiizor.Controls.MaterialMaskedTextBox();
+            txtDataNascimento = new ReaLTaiizor.Controls.MaterialMaskedTextBox();
             txtSenha = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtCidade = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtBairro = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
-            txtEndereço = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
+            txtEndereco = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtNome = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtMatricula = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             tabPageConsulta = new TabPage();
+            btnExcluir = new ReaLTaiizor.Controls.MaterialButton();
+            btnEditar = new ReaLTaiizor.Controls.MaterialButton();
+            btnNovo = new ReaLTaiizor.Controls.MaterialButton();
             ListViewConsulta = new ReaLTaiizor.Controls.MaterialListView();
             imageList1 = new ImageList(components);
-            bntNovo = new ReaLTaiizor.Controls.MaterialButton();
-            btnEditar = new ReaLTaiizor.Controls.MaterialButton();
-            btnExcluir = new ReaLTaiizor.Controls.MaterialButton();
             TabControlCadastro.SuspendLayout();
             tabPageCadastro.SuspendLayout();
             tabPageConsulta.SuspendLayout();
@@ -73,11 +73,11 @@
             tabPageCadastro.Controls.Add(btnSalvar);
             tabPageCadastro.Controls.Add(btnCancelar);
             tabPageCadastro.Controls.Add(cboEstado);
-            tabPageCadastro.Controls.Add(txtData);
+            tabPageCadastro.Controls.Add(txtDataNascimento);
             tabPageCadastro.Controls.Add(txtSenha);
             tabPageCadastro.Controls.Add(txtCidade);
             tabPageCadastro.Controls.Add(txtBairro);
-            tabPageCadastro.Controls.Add(txtEndereço);
+            tabPageCadastro.Controls.Add(txtEndereco);
             tabPageCadastro.Controls.Add(txtNome);
             tabPageCadastro.Controls.Add(txtMatricula);
             tabPageCadastro.ImageKey = "form.png";
@@ -108,6 +108,7 @@
             btnSalvar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnSalvar.UseAccentColor = false;
             btnSalvar.UseVisualStyleBackColor = true;
+            btnSalvar.Click += btnSalvar_Click;
             // 
             // btnCancelar
             // 
@@ -128,6 +129,7 @@
             btnCancelar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnCancelar.UseAccentColor = false;
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // cboEstado
             // 
@@ -135,7 +137,7 @@
             cboEstado.BackColor = Color.FromArgb(255, 255, 255);
             cboEstado.Depth = 0;
             cboEstado.DrawMode = DrawMode.OwnerDrawVariable;
-            cboEstado.DropDownHeight = 174;
+            cboEstado.DropDownHeight = 260;
             cboEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cboEstado.DropDownWidth = 121;
             cboEstado.Font = new Font("Microsoft Sans Serif", 14F, FontStyle.Bold, GraphicsUnit.Pixel);
@@ -146,55 +148,55 @@
             cboEstado.ItemHeight = 43;
             cboEstado.Items.AddRange(new object[] { "", "AC: Acre", "AL: Alagoas", "AP: Amapá", "AM: Amazonas", "BA: Bahia", "CE: Ceará", "DF: Distrito Federal", "ES: Espírito Santo", "GO: Goiás", "MA: Maranhão", "MT: Mato Grosso", "MS: Mato Grosso do Sul", "MG: Minas Gerais", "PA: Pará", "PB: Paraíba", "PR: Paraná", "PE: Pernambuco", "PI: Piauí", "RJ: Rio de Janeiro", "RN: Rio Grande do Norte", "RS: Rio Grande do Sul", "RO: Rondônia", "RR: Roraima", "SC: Santa Catarina", "SP: São Paulo", "SE: Sergipe", "TO: Tocantins" });
             cboEstado.Location = new Point(468, 222);
-            cboEstado.MaxDropDownItems = 4;
+            cboEstado.MaxDropDownItems = 6;
             cboEstado.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
             cboEstado.Name = "cboEstado";
             cboEstado.Size = new Size(160, 49);
             cboEstado.StartIndex = 0;
             cboEstado.TabIndex = 7;
             // 
-            // txtData
+            // txtDataNascimento
             // 
-            txtData.AllowPromptAsInput = true;
-            txtData.AnimateReadOnly = false;
-            txtData.AsciiOnly = false;
-            txtData.BackgroundImageLayout = ImageLayout.None;
-            txtData.BeepOnError = false;
-            txtData.CutCopyMaskFormat = MaskFormat.IncludeLiterals;
-            txtData.Depth = 0;
-            txtData.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
-            txtData.HidePromptOnLeave = false;
-            txtData.HideSelection = true;
-            txtData.Hint = "Data Nascimento";
-            txtData.InsertKeyMode = InsertKeyMode.Default;
-            txtData.LeadingIcon = null;
-            txtData.Location = new Point(468, 6);
-            txtData.Mask = "99/99/9999";
-            txtData.MaxLength = 32767;
-            txtData.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
-            txtData.Name = "txtData";
-            txtData.PasswordChar = '\0';
-            txtData.PrefixSuffixText = null;
-            txtData.PromptChar = '_';
-            txtData.ReadOnly = false;
-            txtData.RejectInputOnFirstFailure = false;
-            txtData.ResetOnPrompt = true;
-            txtData.ResetOnSpace = true;
-            txtData.RightToLeft = RightToLeft.No;
-            txtData.SelectedText = "";
-            txtData.SelectionLength = 0;
-            txtData.SelectionStart = 0;
-            txtData.ShortcutsEnabled = true;
-            txtData.Size = new Size(160, 48);
-            txtData.SkipLiterals = true;
-            txtData.TabIndex = 6;
-            txtData.TabStop = false;
-            txtData.Text = "  /  /";
-            txtData.TextAlign = HorizontalAlignment.Left;
-            txtData.TextMaskFormat = MaskFormat.IncludeLiterals;
-            txtData.TrailingIcon = null;
-            txtData.UseSystemPasswordChar = false;
-            txtData.ValidatingType = null;
+            txtDataNascimento.AllowPromptAsInput = true;
+            txtDataNascimento.AnimateReadOnly = false;
+            txtDataNascimento.AsciiOnly = false;
+            txtDataNascimento.BackgroundImageLayout = ImageLayout.None;
+            txtDataNascimento.BeepOnError = false;
+            txtDataNascimento.CutCopyMaskFormat = MaskFormat.IncludeLiterals;
+            txtDataNascimento.Depth = 0;
+            txtDataNascimento.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
+            txtDataNascimento.HidePromptOnLeave = false;
+            txtDataNascimento.HideSelection = true;
+            txtDataNascimento.Hint = "Data Nascimento";
+            txtDataNascimento.InsertKeyMode = InsertKeyMode.Default;
+            txtDataNascimento.LeadingIcon = null;
+            txtDataNascimento.Location = new Point(468, 6);
+            txtDataNascimento.Mask = "99/99/9999";
+            txtDataNascimento.MaxLength = 32767;
+            txtDataNascimento.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
+            txtDataNascimento.Name = "txtDataNascimento";
+            txtDataNascimento.PasswordChar = '\0';
+            txtDataNascimento.PrefixSuffixText = null;
+            txtDataNascimento.PromptChar = '_';
+            txtDataNascimento.ReadOnly = false;
+            txtDataNascimento.RejectInputOnFirstFailure = false;
+            txtDataNascimento.ResetOnPrompt = true;
+            txtDataNascimento.ResetOnSpace = true;
+            txtDataNascimento.RightToLeft = RightToLeft.No;
+            txtDataNascimento.SelectedText = "";
+            txtDataNascimento.SelectionLength = 0;
+            txtDataNascimento.SelectionStart = 0;
+            txtDataNascimento.ShortcutsEnabled = true;
+            txtDataNascimento.Size = new Size(160, 48);
+            txtDataNascimento.SkipLiterals = true;
+            txtDataNascimento.TabIndex = 6;
+            txtDataNascimento.TabStop = false;
+            txtDataNascimento.Text = "  /  /";
+            txtDataNascimento.TextAlign = HorizontalAlignment.Left;
+            txtDataNascimento.TextMaskFormat = MaskFormat.IncludeLiterals;
+            txtDataNascimento.TrailingIcon = null;
+            txtDataNascimento.UseSystemPasswordChar = false;
+            txtDataNascimento.ValidatingType = null;
             // 
             // txtSenha
             // 
@@ -289,36 +291,36 @@
             txtBairro.TrailingIcon = null;
             txtBairro.UseSystemPasswordChar = false;
             // 
-            // txtEndereço
+            // txtEndereco
             // 
-            txtEndereço.AnimateReadOnly = false;
-            txtEndereço.AutoCompleteMode = AutoCompleteMode.None;
-            txtEndereço.AutoCompleteSource = AutoCompleteSource.None;
-            txtEndereço.BackgroundImageLayout = ImageLayout.None;
-            txtEndereço.CharacterCasing = CharacterCasing.Normal;
-            txtEndereço.Depth = 0;
-            txtEndereço.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
-            txtEndereço.HideSelection = true;
-            txtEndereço.Hint = "Endereço";
-            txtEndereço.LeadingIcon = null;
-            txtEndereço.Location = new Point(6, 114);
-            txtEndereço.MaxLength = 32767;
-            txtEndereço.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
-            txtEndereço.Name = "txtEndereço";
-            txtEndereço.PasswordChar = '\0';
-            txtEndereço.PrefixSuffixText = null;
-            txtEndereço.ReadOnly = false;
-            txtEndereço.RightToLeft = RightToLeft.No;
-            txtEndereço.SelectedText = "";
-            txtEndereço.SelectionLength = 0;
-            txtEndereço.SelectionStart = 0;
-            txtEndereço.ShortcutsEnabled = true;
-            txtEndereço.Size = new Size(622, 48);
-            txtEndereço.TabIndex = 2;
-            txtEndereço.TabStop = false;
-            txtEndereço.TextAlign = HorizontalAlignment.Left;
-            txtEndereço.TrailingIcon = null;
-            txtEndereço.UseSystemPasswordChar = false;
+            txtEndereco.AnimateReadOnly = false;
+            txtEndereco.AutoCompleteMode = AutoCompleteMode.None;
+            txtEndereco.AutoCompleteSource = AutoCompleteSource.None;
+            txtEndereco.BackgroundImageLayout = ImageLayout.None;
+            txtEndereco.CharacterCasing = CharacterCasing.Normal;
+            txtEndereco.Depth = 0;
+            txtEndereco.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
+            txtEndereco.HideSelection = true;
+            txtEndereco.Hint = "Endereço";
+            txtEndereco.LeadingIcon = null;
+            txtEndereco.Location = new Point(6, 114);
+            txtEndereco.MaxLength = 32767;
+            txtEndereco.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
+            txtEndereco.Name = "txtEndereco";
+            txtEndereco.PasswordChar = '\0';
+            txtEndereco.PrefixSuffixText = null;
+            txtEndereco.ReadOnly = false;
+            txtEndereco.RightToLeft = RightToLeft.No;
+            txtEndereco.SelectedText = "";
+            txtEndereco.SelectionLength = 0;
+            txtEndereco.SelectionStart = 0;
+            txtEndereco.ShortcutsEnabled = true;
+            txtEndereco.Size = new Size(622, 48);
+            txtEndereco.TabIndex = 2;
+            txtEndereco.TabStop = false;
+            txtEndereco.TextAlign = HorizontalAlignment.Left;
+            txtEndereco.TrailingIcon = null;
+            txtEndereco.UseSystemPasswordChar = false;
             // 
             // txtNome
             // 
@@ -386,7 +388,7 @@
             // 
             tabPageConsulta.Controls.Add(btnExcluir);
             tabPageConsulta.Controls.Add(btnEditar);
-            tabPageConsulta.Controls.Add(bntNovo);
+            tabPageConsulta.Controls.Add(btnNovo);
             tabPageConsulta.Controls.Add(ListViewConsulta);
             tabPageConsulta.ImageKey = "search.png";
             tabPageConsulta.Location = new Point(4, 31);
@@ -396,6 +398,67 @@
             tabPageConsulta.TabIndex = 1;
             tabPageConsulta.Text = "Consulta";
             tabPageConsulta.UseVisualStyleBackColor = true;
+            // 
+            // btnExcluir
+            // 
+            btnExcluir.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnExcluir.Density = ReaLTaiizor.Controls.MaterialButton.MaterialButtonDensity.Default;
+            btnExcluir.Depth = 0;
+            btnExcluir.HighEmphasis = true;
+            btnExcluir.Icon = null;
+            btnExcluir.IconType = ReaLTaiizor.Controls.MaterialButton.MaterialIconType.Rebase;
+            btnExcluir.Location = new Point(547, 346);
+            btnExcluir.Margin = new Padding(4, 6, 4, 6);
+            btnExcluir.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            btnExcluir.Name = "btnExcluir";
+            btnExcluir.NoAccentTextColor = Color.Empty;
+            btnExcluir.Size = new Size(80, 36);
+            btnExcluir.TabIndex = 3;
+            btnExcluir.Text = "Excluir";
+            btnExcluir.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
+            btnExcluir.UseAccentColor = false;
+            btnExcluir.UseVisualStyleBackColor = true;
+            // 
+            // btnEditar
+            // 
+            btnEditar.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnEditar.Density = ReaLTaiizor.Controls.MaterialButton.MaterialButtonDensity.Default;
+            btnEditar.Depth = 0;
+            btnEditar.HighEmphasis = true;
+            btnEditar.Icon = null;
+            btnEditar.IconType = ReaLTaiizor.Controls.MaterialButton.MaterialIconType.Rebase;
+            btnEditar.Location = new Point(468, 346);
+            btnEditar.Margin = new Padding(4, 6, 4, 6);
+            btnEditar.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            btnEditar.Name = "btnEditar";
+            btnEditar.NoAccentTextColor = Color.Empty;
+            btnEditar.Size = new Size(71, 36);
+            btnEditar.TabIndex = 2;
+            btnEditar.Text = "Editar";
+            btnEditar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
+            btnEditar.UseAccentColor = false;
+            btnEditar.UseVisualStyleBackColor = true;
+            // 
+            // btnNovo
+            // 
+            btnNovo.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnNovo.Density = ReaLTaiizor.Controls.MaterialButton.MaterialButtonDensity.Default;
+            btnNovo.Depth = 0;
+            btnNovo.HighEmphasis = true;
+            btnNovo.Icon = null;
+            btnNovo.IconType = ReaLTaiizor.Controls.MaterialButton.MaterialIconType.Rebase;
+            btnNovo.Location = new Point(396, 346);
+            btnNovo.Margin = new Padding(4, 6, 4, 6);
+            btnNovo.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
+            btnNovo.Name = "btnNovo";
+            btnNovo.NoAccentTextColor = Color.Empty;
+            btnNovo.Size = new Size(64, 36);
+            btnNovo.TabIndex = 1;
+            btnNovo.Text = "Novo";
+            btnNovo.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
+            btnNovo.UseAccentColor = false;
+            btnNovo.UseVisualStyleBackColor = true;
+            btnNovo.Click += btnNovo_Click;
             // 
             // ListViewConsulta
             // 
@@ -424,67 +487,6 @@
             imageList1.Images.SetKeyName(0, "form.png");
             imageList1.Images.SetKeyName(1, "search.png");
             // 
-            // bntNovo
-            // 
-            bntNovo.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            bntNovo.Density = ReaLTaiizor.Controls.MaterialButton.MaterialButtonDensity.Default;
-            bntNovo.Depth = 0;
-            bntNovo.HighEmphasis = true;
-            bntNovo.Icon = null;
-            bntNovo.IconType = ReaLTaiizor.Controls.MaterialButton.MaterialIconType.Rebase;
-            bntNovo.Location = new Point(396, 346);
-            bntNovo.Margin = new Padding(4, 6, 4, 6);
-            bntNovo.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            bntNovo.Name = "bntNovo";
-            bntNovo.NoAccentTextColor = Color.Empty;
-            bntNovo.Size = new Size(64, 36);
-            bntNovo.TabIndex = 1;
-            bntNovo.Text = "Novo";
-            bntNovo.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
-            bntNovo.UseAccentColor = false;
-            bntNovo.UseVisualStyleBackColor = true;
-            // 
-            // btnEditar
-            // 
-            btnEditar.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            btnEditar.Density = ReaLTaiizor.Controls.MaterialButton.MaterialButtonDensity.Default;
-            btnEditar.Depth = 0;
-            btnEditar.HighEmphasis = true;
-            btnEditar.Icon = null;
-            btnEditar.IconType = ReaLTaiizor.Controls.MaterialButton.MaterialIconType.Rebase;
-            btnEditar.Location = new Point(468, 346);
-            btnEditar.Margin = new Padding(4, 6, 4, 6);
-            btnEditar.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            btnEditar.Name = "btnEditar";
-            btnEditar.NoAccentTextColor = Color.Empty;
-            btnEditar.Size = new Size(71, 36);
-            btnEditar.TabIndex = 2;
-            btnEditar.Text = "Editar";
-            btnEditar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
-            btnEditar.UseAccentColor = false;
-            btnEditar.UseVisualStyleBackColor = true;
-            // 
-            // btnExcluir
-            // 
-            btnExcluir.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            btnExcluir.Density = ReaLTaiizor.Controls.MaterialButton.MaterialButtonDensity.Default;
-            btnExcluir.Depth = 0;
-            btnExcluir.HighEmphasis = true;
-            btnExcluir.Icon = null;
-            btnExcluir.IconType = ReaLTaiizor.Controls.MaterialButton.MaterialIconType.Rebase;
-            btnExcluir.Location = new Point(547, 346);
-            btnExcluir.Margin = new Padding(4, 6, 4, 6);
-            btnExcluir.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
-            btnExcluir.Name = "btnExcluir";
-            btnExcluir.NoAccentTextColor = Color.Empty;
-            btnExcluir.Size = new Size(80, 36);
-            btnExcluir.TabIndex = 3;
-            btnExcluir.Text = "Excluir";
-            btnExcluir.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
-            btnExcluir.UseAccentColor = false;
-            btnExcluir.UseVisualStyleBackColor = true;
-            btnExcluir.Click += btnExcluir_Click;
-            // 
             // FormAluno
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -512,17 +514,17 @@
         private ImageList imageList1;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtNome;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtMatricula;
-        private ReaLTaiizor.Controls.MaterialMaskedTextBox txtData;
+        private ReaLTaiizor.Controls.MaterialMaskedTextBox txtDataNascimento;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtSenha;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtCidade;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtBairro;
-        private ReaLTaiizor.Controls.MaterialTextBoxEdit txtEndereço;
+        private ReaLTaiizor.Controls.MaterialTextBoxEdit txtEndereco;
         private ReaLTaiizor.Controls.MaterialButton btnSalvar;
         private ReaLTaiizor.Controls.MaterialButton btnCancelar;
         private ReaLTaiizor.Controls.MaterialComboBox cboEstado;
         private ReaLTaiizor.Controls.MaterialListView ListViewConsulta;
         private ReaLTaiizor.Controls.MaterialButton btnExcluir;
         private ReaLTaiizor.Controls.MaterialButton btnEditar;
-        private ReaLTaiizor.Controls.MaterialButton bntNovo;
+        private ReaLTaiizor.Controls.MaterialButton btnNovo;
     }
 }
