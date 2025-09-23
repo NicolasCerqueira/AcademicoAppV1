@@ -43,10 +43,10 @@
             txtNome = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtMatricula = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             tabPageConsulta = new TabPage();
+            ListViewConsulta = new ListView();
             btnExcluir = new ReaLTaiizor.Controls.MaterialButton();
             btnEditar = new ReaLTaiizor.Controls.MaterialButton();
             btnNovo = new ReaLTaiizor.Controls.MaterialButton();
-            ListViewConsulta = new ReaLTaiizor.Controls.MaterialListView();
             imageList1 = new ImageList(components);
             TabControlCadastro.SuspendLayout();
             tabPageCadastro.SuspendLayout();
@@ -386,10 +386,10 @@
             // 
             // tabPageConsulta
             // 
+            tabPageConsulta.Controls.Add(ListViewConsulta);
             tabPageConsulta.Controls.Add(btnExcluir);
             tabPageConsulta.Controls.Add(btnEditar);
             tabPageConsulta.Controls.Add(btnNovo);
-            tabPageConsulta.Controls.Add(ListViewConsulta);
             tabPageConsulta.ImageKey = "search.png";
             tabPageConsulta.Location = new Point(4, 31);
             tabPageConsulta.Name = "tabPageConsulta";
@@ -398,6 +398,20 @@
             tabPageConsulta.TabIndex = 1;
             tabPageConsulta.Text = "Consulta";
             tabPageConsulta.UseVisualStyleBackColor = true;
+            tabPageConsulta.Enter += tabPageConsulta_Enter;
+            // 
+            // ListViewConsulta
+            // 
+            ListViewConsulta.Dock = DockStyle.Top;
+            ListViewConsulta.LabelWrap = false;
+            ListViewConsulta.Location = new Point(3, 3);
+            ListViewConsulta.Name = "ListViewConsulta";
+            ListViewConsulta.Size = new Size(628, 337);
+            ListViewConsulta.TabIndex = 4;
+            ListViewConsulta.UseCompatibleStateImageBehavior = false;
+            ListViewConsulta.View = View.Details;
+            ListViewConsulta.Enter += tabPageConsulta_Enter;
+            ListViewConsulta.MouseDoubleClick += ListViewConsulta_MouseDoubleClick;
             // 
             // btnExcluir
             // 
@@ -418,6 +432,7 @@
             btnExcluir.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnExcluir.UseAccentColor = false;
             btnExcluir.UseVisualStyleBackColor = true;
+            btnExcluir.Click += btnExcluir_Click;
             // 
             // btnEditar
             // 
@@ -438,6 +453,7 @@
             btnEditar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnEditar.UseAccentColor = false;
             btnEditar.UseVisualStyleBackColor = true;
+            btnEditar.Click += btnEditar_Click;
             // 
             // btnNovo
             // 
@@ -459,25 +475,6 @@
             btnNovo.UseAccentColor = false;
             btnNovo.UseVisualStyleBackColor = true;
             btnNovo.Click += btnNovo_Click;
-            // 
-            // ListViewConsulta
-            // 
-            ListViewConsulta.AutoSizeTable = false;
-            ListViewConsulta.BackColor = Color.FromArgb(255, 255, 255);
-            ListViewConsulta.BorderStyle = BorderStyle.None;
-            ListViewConsulta.Depth = 0;
-            ListViewConsulta.Dock = DockStyle.Top;
-            ListViewConsulta.FullRowSelect = true;
-            ListViewConsulta.Location = new Point(3, 3);
-            ListViewConsulta.MinimumSize = new Size(200, 100);
-            ListViewConsulta.MouseLocation = new Point(-1, -1);
-            ListViewConsulta.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
-            ListViewConsulta.Name = "ListViewConsulta";
-            ListViewConsulta.OwnerDraw = true;
-            ListViewConsulta.Size = new Size(628, 334);
-            ListViewConsulta.TabIndex = 0;
-            ListViewConsulta.UseCompatibleStateImageBehavior = false;
-            ListViewConsulta.View = View.Details;
             // 
             // imageList1
             // 
@@ -522,9 +519,9 @@
         private ReaLTaiizor.Controls.MaterialButton btnSalvar;
         private ReaLTaiizor.Controls.MaterialButton btnCancelar;
         private ReaLTaiizor.Controls.MaterialComboBox cboEstado;
-        private ReaLTaiizor.Controls.MaterialListView ListViewConsulta;
         private ReaLTaiizor.Controls.MaterialButton btnExcluir;
         private ReaLTaiizor.Controls.MaterialButton btnEditar;
         private ReaLTaiizor.Controls.MaterialButton btnNovo;
+        private ListView ListViewConsulta;
     }
 }
